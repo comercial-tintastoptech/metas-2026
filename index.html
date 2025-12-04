@@ -3,45 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard de Faturamento - Kwanza Angolano</title>
+    <title>Perspectiva Comercial 2026 - Kwanza Angolano</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
+        /* CORES PROFISSIONAIS - AZUL ESCURO PREDOMINANTE */
+        :root {
+            --azul-escuro: #1e3a8a;      /* Azul escuro principal */
+            --azul-medio: #3b82f6;       /* Azul para destaque */
+            --azul-claro: #60a5fa;       /* Azul claro para linhas */
+            --cinza-escuro: #374151;     /* Cinza para textos */
+            --cinza-claro: #f3f4f6;      /* Fundo claro */
+            --verde-sucesso: #10b981;    /* Verde apenas para sucesso */
+            --branco: #ffffff;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
         }
         
         body {
-            background: #f0f2f5;
+            background: #f8fafc;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
+            color: var(--cinza-escuro);
         }
         
         .dashboard {
             width: 100%;
             max-width: 1400px;
-            min-height: 90vh;
-            background: white;
+            background: var(--branco);
             border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
         }
         
-        /* HEADER */
+        /* HEADER PROFISSIONAL */
         .header {
-            background: linear-gradient(135deg, #cc092f 0%, #a00624 100%);
-            color: white;
-            padding: 25px 40px;
+            background: linear-gradient(135deg, var(--azul-escuro) 0%, #2d4da1 100%);
+            color: var(--branco);
+            padding: 30px 40px;
+        }
+        
+        .header-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 20px;
             flex-wrap: wrap;
             gap: 20px;
         }
@@ -49,11 +62,12 @@
         .title-section h1 {
             font-size: 28px;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 5px;
+            color: var(--branco);
         }
         
         .title-section .subtitle {
-            font-size: 16px;
+            font-size: 15px;
             opacity: 0.9;
             display: flex;
             align-items: center;
@@ -65,36 +79,44 @@
             padding: 6px 15px;
             border-radius: 20px;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
         
-        .stats-header {
-            display: flex;
-            gap: 25px;
-            flex-wrap: wrap;
+        /* STATS PROFISSIONAIS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 25px;
         }
         
-        .stat-box {
-            text-align: center;
-            min-width: 120px;
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
         }
         
         .stat-value {
-            font-size: 28px;
-            font-weight: 800;
+            font-size: 24px;
+            font-weight: 700;
             margin-bottom: 5px;
+            color: var(--branco);
+            font-family: 'SF Mono', monospace;
         }
         
         .stat-label {
             font-size: 13px;
-            opacity: 0.8;
+            opacity: 0.85;
+            color: var(--branco);
         }
         
         /* MAIN CONTENT */
         .main-content {
             display: grid;
             grid-template-columns: 3fr 1fr;
-            flex: 1;
             min-height: 600px;
         }
         
@@ -107,89 +129,81 @@
         /* CHART SECTION */
         .chart-section {
             padding: 30px;
-            border-right: 1px solid #eaeaea;
-            display: flex;
-            flex-direction: column;
+            border-right: 1px solid #e5e7eb;
         }
         
         .chart-container {
-            flex: 1;
-            min-height: 450px;
+            height: 400px;
             position: relative;
+            margin-bottom: 20px;
         }
         
-        /* CONTROLS */
+        /* CONTROLES SIMPLES */
         .chart-controls {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             margin-top: 25px;
             flex-wrap: wrap;
         }
         
         .control-btn {
             padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            background: #f5f7fa;
-            color: #333;
-            font-weight: 600;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background: var(--branco);
+            color: var(--cinza-escuro);
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
             display: flex;
             align-items: center;
             gap: 8px;
             font-size: 14px;
-            border: 1px solid #e0e0e0;
         }
         
         .control-btn:hover {
-            background: #e9ecef;
-            transform: translateY(-2px);
+            border-color: var(--azul-escuro);
+            color: var(--azul-escuro);
         }
         
         .control-btn.active {
-            background: #cc092f;
-            color: white;
-            border-color: #cc092f;
+            background: var(--azul-escuro);
+            color: var(--branco);
+            border-color: var(--azul-escuro);
         }
         
         .control-btn.export {
-            background: #ffcc00;
-            color: #333;
-            border-color: #ffcc00;
+            border-color: var(--azul-medio);
+            color: var(--azul-medio);
+        }
+        
+        .control-btn.export:hover {
+            background: var(--azul-medio);
+            color: var(--branco);
         }
         
         /* SIDEBAR */
         .sidebar {
             padding: 30px;
-            background: #f8f9fa;
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-            max-height: 100%;
-            overflow-y: auto;
+            background: var(--cinza-claro);
         }
         
         .info-card {
-            background: white;
+            background: var(--branco);
             border-radius: 10px;
             padding: 25px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            border-top: 4px solid #cc092f;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border-left: 4px solid var(--azul-escuro);
         }
         
         .info-card h3 {
-            color: #333;
+            color: var(--azul-escuro);
             margin-bottom: 20px;
-            font-size: 18px;
+            font-size: 17px;
             display: flex;
             align-items: center;
             gap: 10px;
-        }
-        
-        .info-card h3 i {
-            color: #cc092f;
-            font-size: 20px;
         }
         
         /* PROGRESS */
@@ -202,18 +216,19 @@
             justify-content: space-between;
             margin-bottom: 8px;
             font-size: 14px;
+            color: var(--cinza-escuro);
         }
         
         .progress-bar {
-            height: 10px;
-            background: #e9ecef;
-            border-radius: 5px;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
             overflow: hidden;
         }
         
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #cc092f, #ffcc00);
+            background: linear-gradient(90deg, var(--azul-escuro), var(--azul-medio));
             transition: width 1s ease;
         }
         
@@ -221,31 +236,32 @@
         .month-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
+            gap: 8px;
             margin-top: 15px;
         }
         
         .month-btn {
-            padding: 12px 5px;
-            background: white;
-            border: 1px solid #dee2e6;
-            border-radius: 6px;
+            padding: 10px 5px;
+            background: var(--branco);
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
             cursor: pointer;
             transition: all 0.2s ease;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             text-align: center;
+            color: var(--cinza-escuro);
         }
         
         .month-btn:hover {
-            border-color: #cc092f;
-            color: #cc092f;
+            border-color: var(--azul-medio);
+            color: var(--azul-medio);
         }
         
         .month-btn.active {
-            background: #cc092f;
-            color: white;
-            border-color: #cc092f;
+            background: var(--azul-escuro);
+            color: var(--branco);
+            border-color: var(--azul-escuro);
         }
         
         /* DETAILS */
@@ -257,31 +273,32 @@
         }
         
         .detail-item {
-            background: #f8f9fa;
-            padding: 12px;
+            background: var(--cinza-claro);
+            padding: 15px;
             border-radius: 6px;
             text-align: center;
         }
         
         .detail-value {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 700;
-            color: #cc092f;
+            color: var(--azul-escuro);
             margin-bottom: 5px;
+            font-family: 'SF Mono', monospace;
         }
         
         .detail-label {
             font-size: 12px;
-            color: #666;
+            color: #6b7280;
         }
         
         /* FOOTER */
         .footer {
             padding: 20px 40px;
-            background: #f8f9fa;
-            border-top: 1px solid #eaeaea;
+            background: var(--cinza-claro);
+            border-top: 1px solid #e5e7eb;
             text-align: center;
-            color: #666;
+            color: #6b7280;
             font-size: 14px;
         }
         
@@ -289,7 +306,7 @@
         .legend {
             display: flex;
             justify-content: center;
-            gap: 25px;
+            gap: 20px;
             margin-top: 20px;
             flex-wrap: wrap;
         }
@@ -311,12 +328,15 @@
         @media (max-width: 768px) {
             .header {
                 padding: 20px;
-                flex-direction: column;
-                text-align: center;
             }
             
-            .stats-header {
-                justify-content: center;
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
             
             .chart-section, .sidebar {
@@ -326,35 +346,20 @@
             .month-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+            
+            .main-content {
+                min-height: auto;
+            }
         }
         
-        /* ANIMATIONS */
+        /* ANIMAÇÕES SUAVES */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
         
         .fade-in {
-            animation: fadeIn 0.5s ease forwards;
-        }
-        
-        /* TOOLTIP CUSTOM */
-        .custom-tooltip {
-            background: rgba(0, 0, 0, 0.85);
-            color: white;
-            padding: 12px 15px;
-            border-radius: 8px;
-            font-size: 14px;
-            pointer-events: none;
-            position: absolute;
-            z-index: 1000;
-            opacity: 0;
-            transition: opacity 0.3s;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-        
-        .custom-tooltip.show {
-            opacity: 1;
+            animation: fadeIn 0.3s ease forwards;
         }
     </style>
 </head>
@@ -362,26 +367,32 @@
     <div class="dashboard">
         <!-- HEADER -->
         <div class="header">
-            <div class="title-section">
-                <h1>📈 Meta Comercial- 2026</h1>
-                <div class="subtitle">
-                    <span>Meta Anual: 1.092.000.000 KZ</span>
-                    <div class="kz-badge">Kwanza Angolano (KZ)</div>
+            <div class="header-top">
+                <div class="title-section">
+                    <h1>📊 Perspectiva Comercial 2026</h1>
+                    <div class="subtitle">
+                        <span>Meta Anual: 1.092.000.000,00 Kz (Um Bilhão e Noventa e Dois Milhões)</span>
+                        <div class="kz-badge">Kwanza Angolano (Kz)</div>
+                    </div>
                 </div>
             </div>
             
-            <div class="stats-header">
-                <div class="stat-box">
+            <div class="stats-grid">
+                <div class="stat-card">
                     <div class="stat-value">40</div>
                     <div class="stat-label">Clientes Novos</div>
                 </div>
-                <div class="stat-box">
-                    <div class="stat-value">3.5M</div>
-                    <div class="stat-label">KZ por Cliente</div>
+                <div class="stat-card">
+                    <div class="stat-value">3.500.000,00</div>
+                    <div class="stat-label">Kz por Cliente/Mês</div>
                 </div>
-                <div class="stat-box">
-                    <div class="stat-value">1092B</div>
-                    <div class="stat-label">Meta Total KZ</div>
+                <div class="stat-card">
+                    <div class="stat-value">1.092.000.000,00</div>
+                    <div class="stat-label">Meta Total 2026</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">140.000.000,00</div>
+                    <div class="stat-label">Pico Mensal</div>
                 </div>
             </div>
         </div>
@@ -396,37 +407,34 @@
                 
                 <div class="legend">
                     <div class="legend-item">
-                        <div class="legend-color" style="background-color: #cc092f;"></div>
-                        <span>Faturamento Mensal (KZ)</span>
+                        <div class="legend-color" style="background-color: #3b82f6;"></div>
+                        <span>Faturamento Mensal</span>
                     </div>
                     <div class="legend-item">
-                        <div class="legend-color" style="background-color: #ffcc00;"></div>
-                        <span>Faturamento Acumulado (KZ)</span>
+                        <div class="legend-color" style="background-color: #1e3a8a;"></div>
+                        <span>Faturamento Acumulado</span>
                     </div>
                     <div class="legend-item">
-                        <div class="legend-color" style="background-color: #333; opacity: 0.7;"></div>
+                        <div class="legend-color" style="background-color: #374151; opacity: 0.7;"></div>
                         <span>Meta Anual</span>
                     </div>
                 </div>
                 
                 <div class="chart-controls">
                     <button class="control-btn active" onclick="showView('monthly')">
-                        <i>📅</i> Mensal
+                        📅 Mensal
                     </button>
                     <button class="control-btn" onclick="showView('accumulated')">
-                        <i>💰</i> Acumulado
+                        📈 Acumulado
                     </button>
                     <button class="control-btn" onclick="toggleTrendLine()">
-                        <i>📐</i> Tendência
-                    </button>
-                    <button class="control-btn" onclick="showProjection()">
-                        <i>🔮</i> Projeção
+                        📐 Tendência
                     </button>
                     <button class="control-btn export" onclick="exportChart()">
-                        <i>📥</i> Exportar
+                        💾 Exportar
                     </button>
                     <button class="control-btn" onclick="resetView()">
-                        <i>🔄</i> Repor
+                        🔄 Repor
                     </button>
                 </div>
             </div>
@@ -434,59 +442,59 @@
             <!-- SIDEBAR -->
             <div class="sidebar">
                 <div class="info-card">
-                    <h3><i>🎯</i> Progresso da Meta</h3>
+                    <h3>🎯 Progresso da Meta 2026</h3>
                     <div class="progress-info">
-                        <span>Atual: <span id="currentValue">0</span>M KZ</span>
-                        <span>Meta: 1.092.000.000 KZ</span>
+                        <span>Atual: <span id="currentValue">0</span></span>
+                        <span>Meta: 1.092.000.000,00 Kz</span>
                     </div>
                     <div class="progress-bar">
                         <div class="progress-fill" id="progressFill" style="width: 0%"></div>
                     </div>
                     <div class="progress-info" style="margin-top: 8px;">
                         <span id="progressPercent">0%</span>
-                        <span id="remainingText">Restante: 1.092M KZ</span>
+                        <span id="remainingText">Restante: 1.092.000.000,00 Kz</span>
                     </div>
                 </div>
                 
                 <div class="info-card">
-                    <h3><i>📊</i> Detalhes do Mês</h3>
+                    <h3>📊 Detalhes do Mês</h3>
                     <div class="details-grid">
                         <div class="detail-item">
                             <div class="detail-value" id="monthClients">4</div>
                             <div class="detail-label">Clientes</div>
                         </div>
                         <div class="detail-item">
-                            <div class="detail-value" id="monthRevenue">14</div>
-                            <div class="detail-label">M KZ Mensal</div>
+                            <div class="detail-value" id="monthRevenue">14.000.000,00</div>
+                            <div class="detail-label">Faturamento Mensal</div>
                         </div>
                         <div class="detail-item">
-                            <div class="detail-value" id="monthAccumulated">14</div>
-                            <div class="detail-label">M KZ Acumulado</div>
+                            <div class="detail-value" id="monthAccumulated">14.000.000,00</div>
+                            <div class="detail-label">Acumulado</div>
                         </div>
                         <div class="detail-item">
-                            <div class="detail-value" id="monthPercentage">1.3%</div>
+                            <div class="detail-value" id="monthPercentage">1,3%</div>
                             <div class="detail-label">da Meta</div>
                         </div>
                     </div>
                 </div>
                 
                 <div class="info-card">
-                    <h3><i>📅</i> Navegar por Mês</h3>
+                    <h3>📅 Navegar por Mês</h3>
                     <div class="month-grid" id="monthGrid">
                         <!-- Months will be generated by JavaScript -->
                     </div>
                 </div>
                 
                 <div class="info-card">
-                    <h3><i>📈</i> Resumo do Negócio</h3>
+                    <h3>📈 Resumo da Projeção</h3>
                     <p style="margin-bottom: 10px; font-size: 14px; line-height: 1.5;">
-                        <strong>Objetivo:</strong> 40 clientes novos em 2024
+                        <strong>Objetivo 2026:</strong> 40 clientes novos
                     </p>
                     <p style="margin-bottom: 10px; font-size: 14px; line-height: 1.5;">
-                        <strong>Valor por cliente:</strong> 3.5 milhões KZ/mês
+                        <strong>Valor por cliente:</strong> 3.500.000,00 Kz por mês
                     </p>
                     <p style="font-size: 14px; line-height: 1.5;">
-                        <strong>Meta atingida em:</strong> Outubro 2024
+                        <strong>Meta atingida em:</strong> Outubro 2026
                     </p>
                 </div>
             </div>
@@ -494,33 +502,153 @@
         
         <!-- FOOTER -->
         <div class="footer">
-            Dashboard Comercial • Moeda: Kwanza Angolano (KZ) • Período: Janeiro a Dezembro 2024
+            Dashboard Comercial • Moeda: Kwanza Angolano (Kz) • Período: Perspectiva 2026
         </div>
     </div>
-    
-    <!-- CUSTOM TOOLTIP -->
-    <div id="customTooltip" class="custom-tooltip"></div>
 
     <script>
-        // Dados completos
+        // ============================================
+        // DADOS REAIS - PERSPECTIVA 2026
+        // ============================================
         const meses = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
         const mesesCompletos = [
             'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-            'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+            'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Deseznbro'
         ];
         
+        // VALORES EM KZ COMPLETOS (sem abreviações) - CORRIGIDOS
         const clientesAcumulados = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 40, 40];
-        const faturamentoMensalKz = [14, 28, 42, 56, 70, 84, 98, 112, 126, 140, 140, 140];
-        const faturamentoAcumuladoKz = [14, 42, 84, 140, 210, 294, 392, 504, 630, 770, 910, 1092];
-        const metaAnualKz = 1092;
         
-        // Estado da aplicação
+        // Faturamento mensal em Kz (valores completos) - CORRIGIDOS
+        const faturamentoMensalKz = [
+            14000000,    // Janeiro: 14 milhões
+            28000000,    // Fevereiro: 28 milhões
+            42000000,    // Março: 42 milhões
+            56000000,    // Abril: 56 milhões
+            70000000,    // Maio: 70 milhões
+            84000000,    // Junho: 84 milhões
+            98000000,    // Julho: 98 milhões
+            112000000,   // Agosto: 112 milhões
+            126000000,   // Setembro: 126 milhões
+            140000000,   // Outubro: 140 milhões
+            140000000,   // Novembro: 140 milhões
+            140000000    // Dezembro: 140 milhões
+        ];
+        
+        // Faturamento acumulado em Kz (valores completos) - CORRIGIDOS
+        const faturamentoAcumuladoKz = [
+            14000000,    // Janeiro: 14 milhões
+            42000000,    // Fevereiro: 42 milhões
+            84000000,    // Março: 84 milhões
+            140000000,   // Abril: 140 milhões
+            210000000,   // Maio: 210 milhões
+            294000000,   // Junho: 294 milhões
+            392000000,   // Julho: 392 milhões
+            504000000,   // Agosto: 504 milhões
+            630000000,   // Setembro: 630 milhões
+            770000000,   // Outubro: 770 milhões
+            910000000,   // Novembro: 910 milhões
+            1050000000   // Dezembro: 1,05 bilhão
+        ];
+        
+        // META EM KZ COMPLETA CORRIGIDA: 1.092.000.000,00 Kz (Um Bilhão e Noventa e Dois Milhões)
+        const metaAnualKz = 1092000000;
+        
+        // ============================================
+        // FUNÇÕES DE FORMATAÇÃO COMPLETA
+        // ============================================
+        function formatarValorCompleto(valor) {
+            if (valor >= 1000000000) {
+                // Bilhões
+                const bilhoes = (valor / 1000000000).toFixed(3);
+                const partes = bilhoes.split('.');
+                return `${partes[0]}.${partes[1]},00 (${formatarExtenso(valor)})`;
+            } else if (valor >= 1000000) {
+                // Milhões
+                const milhoes = (valor / 1000000).toFixed(0);
+                return `${milhoes}.000.000,00 (${formatarExtenso(valor)})`;
+            } else if (valor >= 1000) {
+                // Milhares
+                const valorFormatado = valor.toFixed(2).replace('.', ',');
+                const partes = valorFormatado.split(',');
+                const inteiro = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                return `${inteiro},${partes[1]} (${formatarExtenso(valor)})`;
+            } else {
+                // Valores simples
+                return `${valor.toFixed(2).replace('.', ',')} (${formatarExtenso(valor)})`;
+            }
+        }
+        
+        function formatarValorSimples(valor) {
+            if (valor >= 1000000000) {
+                const bilhoes = (valor / 1000000000).toFixed(3);
+                const partes = bilhoes.split('.');
+                return `${partes[0]}.${partes[1]},00`;
+            } else if (valor >= 1000000) {
+                const milhoes = (valor / 1000000).toFixed(0);
+                return `${milhoes}.000.000,00`;
+            } else if (valor >= 1000) {
+                const valorFormatado = valor.toFixed(2).replace('.', ',');
+                const partes = valorFormatado.split(',');
+                const inteiro = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                return `${inteiro},${partes[1]}`;
+            } else {
+                return valor.toFixed(2).replace('.', ',');
+            }
+        }
+        
+        function formatarExtenso(valor) {
+            if (valor >= 1000000000) {
+                const bilhoes = Math.floor(valor / 1000000000);
+                const restoMilhoes = valor % 1000000000;
+                const milhoes = Math.floor(restoMilhoes / 1000000);
+                
+                let texto = bilhoes === 1 ? 'Um Bilhão' : `${bilhoes} Bilhões`;
+                if (milhoes > 0) {
+                    if (bilhoes > 0) texto += ' e ';
+                    texto += milhoes === 1 ? 'Um Milhão' : `${milhoes} Milhões`;
+                }
+                return texto;
+            } else if (valor >= 1000000) {
+                const milhoes = Math.floor(valor / 1000000);
+                return milhoes === 1 ? 'Um Milhão' : `${milhoes} Milhões`;
+            } else if (valor >= 1000) {
+                const mil = Math.floor(valor / 1000);
+                const resto = valor % 1000;
+                
+                let texto = mil === 1 ? 'Um Mil' : `${mil} Mil`;
+                if (resto > 0) {
+                    texto += ` e ${resto}`;
+                }
+                return texto;
+            } else {
+                return `${valor} Kz`;
+            }
+        }
+        
+        function formatarParaGrafico(valor) {
+            if (valor >= 1000000000) {
+                return (valor / 1000000000).toFixed(3) + ' Bilhões';
+            } else if (valor >= 1000000) {
+                return (valor / 1000000).toFixed(1) + ' Milhões';
+            } else if (valor >= 1000) {
+                return (valor / 1000).toFixed(1) + ' Mil';
+            } else {
+                return valor.toString();
+            }
+        }
+        
+        // ============================================
+        // ESTADO DA APLICAÇÃO
+        // ============================================
         let chart;
         let currentView = 'monthly';
         let trendLineVisible = false;
         let selectedMonth = 0;
         
-        // Inicializar gráfico
+        // ============================================
+        // INICIALIZAR GRÁFICO
+        // ============================================
         function initChart() {
             const ctx = document.getElementById('revenueChart');
             
@@ -530,15 +658,19 @@
             
             // Configurar dados conforme a view atual
             let datasets = [];
+            const azulPrincipal = '#3b82f6';
+            const azulEscuro = '#1e3a8a';
+            const cinzaMeta = '#374151';
             
             if (currentView === 'monthly') {
                 datasets = [
                     {
-                        label: 'Faturamento Mensal (M KZ)',
+                        label: 'Faturamento Mensal',
                         data: faturamentoMensalKz,
-                        backgroundColor: 'rgba(204, 9, 47, 0.8)',
-                        borderColor: 'rgba(204, 9, 47, 1)',
-                        borderWidth: 2,
+                        backgroundColor: azulPrincipal + 'CC',
+                        borderColor: azulPrincipal,
+                        borderWidth: 1,
+                        borderRadius: 4,
                         type: 'bar',
                         yAxisID: 'y'
                     }
@@ -546,10 +678,10 @@
             } else {
                 datasets = [
                     {
-                        label: 'Faturamento Acumulado (M KZ)',
+                        label: 'Faturamento Acumulado',
                         data: faturamentoAcumuladoKz,
-                        backgroundColor: 'rgba(255, 204, 0, 0.3)',
-                        borderColor: 'rgba(255, 204, 0, 1)',
+                        backgroundColor: azulEscuro + '20',
+                        borderColor: azulEscuro,
                         borderWidth: 3,
                         fill: true,
                         tension: 0.2,
@@ -559,9 +691,9 @@
                     {
                         label: 'Meta Anual',
                         data: Array(12).fill(metaAnualKz),
-                        borderColor: 'rgba(0, 0, 0, 0.5)',
+                        borderColor: cinzaMeta,
                         borderWidth: 2,
-                        borderDash: [10, 5],
+                        borderDash: [5, 5],
                         fill: false,
                         type: 'line',
                         yAxisID: 'y'
@@ -594,30 +726,44 @@
                             labels: {
                                 padding: 20,
                                 font: {
-                                    size: 12
-                                }
+                                    size: 12,
+                                    family: "'Inter', 'Segoe UI', sans-serif"
+                                },
+                                color: '#374151'
                             }
                         },
                         tooltip: {
+                            backgroundColor: 'rgba(30, 58, 138, 0.95)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
+                            borderColor: 'rgba(255, 255, 255, 0.2)',
+                            borderWidth: 1,
+                            padding: 12,
                             callbacks: {
                                 label: function(context) {
                                     let label = context.dataset.label || '';
                                     if (label) {
-                                        label = label.split('(')[0].trim();
+                                        label += ': ';
                                     }
                                     
-                                    const value = context.parsed.y;
-                                    const formatted = value.toLocaleString('pt-AO');
+                                    const value = context.raw;
+                                    const formatted = formatarValorCompleto(value);
                                     
                                     if (context.dataset.label.includes('Acumulado')) {
                                         const percent = ((value / metaAnualKz) * 100).toFixed(1);
-                                        return `${label}: ${formatted}M KZ (${percent}%)`;
+                                        return `${label} ${formatted} Kz (${percent.replace('.', ',')}% da meta)`;
                                     } else if (context.dataset.label.includes('Mensal')) {
                                         const clients = clientesAcumulados[context.dataIndex];
-                                        return `${label}: ${formatted}M KZ (${clients} clientes)`;
+                                        return `${label} ${formatted} Kz (${clients} clientes)`;
+                                    } else if (context.dataset.label.includes('Meta')) {
+                                        return `${label} ${formatarValorCompleto(value)} Kz`;
                                     }
                                     
-                                    return `${label}: ${formatted}M KZ`;
+                                    return `${label} ${formatted} Kz`;
+                                },
+                                title: function(tooltipItems) {
+                                    const mesIndex = tooltipItems[0].dataIndex;
+                                    return `${mesesCompletos[mesIndex]} 2026`;
                                 }
                             }
                         }
@@ -626,32 +772,41 @@
                         x: {
                             grid: {
                                 display: true,
-                                color: 'rgba(0, 0, 0, 0.05)'
+                                color: 'rgba(0, 0, 0, 0.05)',
+                                drawBorder: false
                             },
                             ticks: {
                                 font: {
                                     size: 13,
-                                    weight: 'bold'
-                                }
+                                    weight: '500'
+                                },
+                                color: '#374151'
                             }
                         },
                         y: {
                             beginAtZero: true,
                             title: {
                                 display: true,
-                                text: 'Milhões de Kwanza (KZ)',
+                                text: 'Valor em Kwanza (Kz)',
                                 font: {
-                                    size: 14,
-                                    weight: 'bold'
-                                }
+                                    size: 13,
+                                    weight: '600'
+                                },
+                                color: '#374151'
                             },
                             grid: {
-                                color: 'rgba(0, 0, 0, 0.05)'
+                                color: 'rgba(0, 0, 0, 0.05)',
+                                drawBorder: false
                             },
                             ticks: {
                                 callback: function(value) {
-                                    return value.toLocaleString('pt-AO') + 'M';
-                                }
+                                    return formatarParaGrafico(value);
+                                },
+                                font: {
+                                    size: 12
+                                },
+                                color: '#374151',
+                                maxTicksLimit: 8
                             }
                         }
                     },
@@ -668,7 +823,9 @@
             createMonthGrid();
         }
         
-        // Criar dataset da linha de tendência
+        // ============================================
+        // FUNÇÕES AUXILIARES
+        // ============================================
         function createTrendLineDataset() {
             const n = faturamentoAcumuladoKz.length;
             let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
@@ -691,8 +848,9 @@
             return {
                 label: 'Linha de Tendência',
                 data: trendData,
-                borderColor: 'rgba(0, 100, 0, 0.8)',
-                borderWidth: 3,
+                borderColor: '#10b981',
+                backgroundColor: 'transparent',
+                borderWidth: 2,
                 borderDash: [5, 5],
                 fill: false,
                 type: 'line',
@@ -700,27 +858,32 @@
             };
         }
         
-        // Atualizar dashboard
         function updateDashboard() {
             const currentValue = faturamentoAcumuladoKz[selectedMonth];
             const progressPercent = ((currentValue / metaAnualKz) * 100).toFixed(1);
             const remaining = metaAnualKz - currentValue;
             
             // Atualizar progresso
-            document.getElementById('currentValue').textContent = currentValue.toLocaleString('pt-AO');
+            document.getElementById('currentValue').textContent = formatarValorSimples(currentValue);
             document.getElementById('progressFill').style.width = `${progressPercent}%`;
-            document.getElementById('progressPercent').textContent = `${progressPercent}%`;
+            document.getElementById('progressPercent').textContent = `${progressPercent.replace('.', ',')}%`;
             document.getElementById('remainingText').textContent = 
-                `Restante: ${remaining.toLocaleString('pt-AO')}M KZ`;
+                `Restante: ${formatarValorSimples(remaining)} Kz`;
             
             // Atualizar detalhes do mês
             document.getElementById('monthClients').textContent = clientesAcumulados[selectedMonth];
-            document.getElementById('monthRevenue').textContent = faturamentoMensalKz[selectedMonth];
-            document.getElementById('monthAccumulated').textContent = currentValue;
-            document.getElementById('monthPercentage').textContent = progressPercent + '%';
+            document.getElementById('monthRevenue').textContent = formatarValorSimples(faturamentoMensalKz[selectedMonth]);
+            document.getElementById('monthAccumulated').textContent = formatarValorSimples(currentValue);
+            document.getElementById('monthPercentage').textContent = `${progressPercent.replace('.', ',')}%`;
+            
+            // Atualizar label com valor por extenso
+            const valorExtenso = formatarExtenso(faturamentoMensalKz[selectedMonth]);
+            const detailLabels = document.querySelectorAll('.detail-label');
+            if (detailLabels[1]) {
+                detailLabels[1].innerHTML = `Faturamento Mensal<br><small>(${valorExtenso})</small>`;
+            }
         }
         
-        // Criar grid de meses
         function createMonthGrid() {
             const grid = document.getElementById('monthGrid');
             grid.innerHTML = '';
@@ -734,7 +897,6 @@
             });
         }
         
-        // Selecionar mês
         function selectMonth(index) {
             selectedMonth = index;
             
@@ -752,7 +914,9 @@
             });
         }
         
-        // Controlar views
+        // ============================================
+        // CONTROLES DE VISUALIZAÇÃO
+        // ============================================
         function showView(view) {
             currentView = view;
             trendLineVisible = false;
@@ -768,12 +932,6 @@
         
         function toggleTrendLine() {
             trendLineVisible = !trendLineVisible;
-            initChart();
-        }
-        
-        function showProjection() {
-            currentView = 'accumulated';
-            trendLineVisible = true;
             initChart();
         }
         
@@ -793,15 +951,15 @@
         
         function exportChart() {
             const link = document.createElement('a');
-            link.download = `faturamento-kz-${new Date().toISOString().slice(0,10)}.png`;
-            link.href = document.getElementById('revenueChart').toDataURL('image/png');
+            link.download = `perspectiva-2026-${new Date().toISOString().slice(0,10)}.png`;
+            link.href = document.getElementById('revenueChart').toDataURL('image/png', 1.0);
             link.click();
             
             // Feedback visual
             const btn = event.target.closest('.control-btn');
             const originalHTML = btn.innerHTML;
-            btn.innerHTML = '<i>✓</i> Exportado!';
-            btn.style.background = '#28a745';
+            btn.innerHTML = '✅ Exportado!';
+            btn.style.background = '#10b981';
             btn.style.color = 'white';
             
             setTimeout(() => {
@@ -811,22 +969,18 @@
             }, 2000);
         }
         
-        // Inicializar quando a página carregar
+        // ============================================
+        // INICIALIZAÇÃO
+        // ============================================
         document.addEventListener('DOMContentLoaded', function() {
             initChart();
             
-            // Adicionar evento de hover personalizado
-            const chartCanvas = document.getElementById('revenueChart');
-            const tooltip = document.getElementById('customTooltip');
-            
-            chartCanvas.addEventListener('mousemove', function(e) {
-                const rect = chartCanvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                tooltip.style.left = (x + 15) + 'px';
-                tooltip.style.top = (y + 15) + 'px';
-            });
+            // Atualizar header com valores por extenso
+            const subtitle = document.querySelector('.subtitle span');
+            if (subtitle) {
+                subtitle.textContent = 
+                    `Meta Anual: 1.092.000.000,00 Kz (Um Bilhão e Noventa e Dois Milhões)`;
+            }
             
             // Animar entrada dos elementos
             setTimeout(() => {
@@ -835,7 +989,7 @@
                     card.style.transform = 'translateY(20px)';
                     
                     setTimeout(() => {
-                        card.style.transition = 'all 0.5s ease';
+                        card.style.transition = 'all 0.4s ease';
                         card.style.opacity = '1';
                         card.style.transform = 'translateY(0)';
                     }, index * 100);
@@ -843,7 +997,7 @@
             }, 300);
         });
         
-        // Adicionar redimensionamento responsivo
+        // Redimensionamento responsivo
         window.addEventListener('resize', function() {
             if (chart) {
                 chart.resize();
